@@ -1,0 +1,25 @@
+# Python相关（如果你的项目用到Python）
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+env/
+*.env
+*.env.local
+
+# 编辑器/系统文件
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# 日志/临时文件
+logs/
+*.log
+*.tmp
+
+# 构建产物
+dist/
+build/

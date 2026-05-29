@@ -1,0 +1,231 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="总装配3仿真.SLDASM">
+  <mujoco>
+    <compiler discardvisual="false" strippath="false" />
+  </mujoco>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="2.78368103115762E-19 0.052058496521053 -7.47785326405745E-20" rpy="0 0 0" />
+      <mass value="0.0147814683244972" />
+      <inertia ixx="2.49982925852784E-05" ixy="-9.28975925807905E-22" ixz="-8.23303203431686E-24" iyy="4.14109696496406E-07" iyz="6.66996777360399E-23" izz="2.49982925852784E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rotor_link1">
+    <inertial>
+      <origin xyz="0.0299041261977805 0.0132964577731922 0.0179983053432572" rpy="0 0 0" />
+      <mass value="0.0152379572960298" />
+      <inertia ixx="7.45582681448071E-06" ixy="-3.48146702147892E-06" ixz="-5.64003420233638E-06" iyy="1.43179379444821E-05" iyz="-2.09559351088925E-06" izz="1.34306429064209E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/rotor_link1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/rotor_link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rotor_joint1" type="revolute">
+    <origin xyz="0 0.06 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="rotor_link1" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.52" upper="0.52" effort="100" velocity="10" />
+  </joint>
+  <link name="up_Link1">
+    <inertial>
+      <origin xyz="0.036493085019988 0.0362428921529822 0.0277068937904831" rpy="0 0 0" />
+      <mass value="0.0131755874199014" />
+      <inertia ixx="1.98435926678341E-05" ixy="-4.82067468554397E-06" ixz="-6.16131502666999E-06" iyy="1.92481987860376E-05" iyz="-6.63069058883368E-06" izz="9.9170629023101E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/up_Link1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/up_Link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="up_joint1" type="continuous">
+    <origin xyz="0.0619619889299394 0.0507599999999998 0.0372946957065762" rpy="-2.03497547218839 0.398833346611762 0.659719802793827" />
+    <parent link="rotor_link1" />
+    <child link="up_Link1" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="10" />
+  </joint>
+  <link name="plat_link">
+    <inertial>
+      <origin xyz="1.70615098554982E-17 0.00489232342977081 -1.08090150190022E-17" rpy="0 0 0" />
+      <mass value="0.156727129301832" />
+      <inertia ixx="0.000197252146449614" ixy="-2.48154183765908E-21" ixz="-5.73208824051741E-20" iyy="0.000391517463835501" iyz="-6.76474804739198E-21" izz="0.000197252146449614" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/plat_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/plat_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="plat_joint" type="revolute">
+    <origin xyz="0.00451833743115269 -0.00453261810196315 0.0952000000000001" rpy="2.17314245736274 0.755180666201192 0" />
+    <parent link="up_Link1" />
+    <child link="plat_link" />
+    <axis xyz="-0.51568992957102 0 0.856775289407343" />
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="10" />
+  </joint>
+  <link name="rotor_link3">
+    <inertial>
+      <origin xyz="0.00064072 0.0088723 -0.035173" rpy="0 0 0" />
+      <mass value="0.011687" />
+      <inertia ixx="9.3631E-06" ixy="-2.6485E-08" ixz="1.516E-07" iyy="8.7998E-06" iyz="1.454E-06" izz="1.0435E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/rotor_link3.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/rotor_link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rotor_joint3" type="revolute">
+    <origin xyz="0 0.08 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="rotor_link3" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.52" upper="0.52" effort="100" velocity="10" />
+  </joint>
+  <link name="up_link3">
+    <inertial>
+      <origin xyz="-0.0514281995608947 0.000657856985642608 0.0277068937904823" rpy="0 0 0" />
+      <mass value="0.0131755874199014" />
+      <inertia ixx="1.47204967266537E-05" ixy="-2.0749067579319E-07" ixz="9.04802207306049E-06" iyy="2.43712947272179E-05" iyz="2.47299632282911E-07" izz="9.91706290231011E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/up_link3.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/up_link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="up_joint3" type="revolute">
+    <origin xyz="0.00131715944333549 0.0307600000000006 -0.0723080043356254" rpy="-0.643631693828002 -0.0116558460412002 0.00874384217331974" />
+    <parent link="rotor_link3" />
+    <child link="up_link3" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="10" />
+  </joint>
+  <link name="rotor_link2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.0001" />
+      <inertia ixx="1e-08" ixy="0" ixz="0" iyy="1e-08" iyz="0" izz="1e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/rotor_link2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/rotor_link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rotor_joint2" type="revolute">
+    <origin xyz="0 0.0699999999999985 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="rotor_link2" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.52" upper="0.52" effort="100" velocity="10" />
+  </joint>
+  <link name="up_link2">
+    <inertial>
+      <origin xyz="0.0347970472214266 -0.0378742391416459 0.0277068937904823" rpy="0 0 0" />
+      <mass value="0.0131755874199015" />
+      <inertia ixx="1.9623566506687E-05" ixy="4.82923339076065E-06" ixz="-6.38619453607591E-06" iyy="1.94682249471847E-05" iyz="6.4143885047689E-06" izz="9.91706290231011E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/up_link2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/up_link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="up_joint2" type="revolute">
+    <origin xyz="-0.0632791483732746 0.0407600000000008 0.0350133086290501" rpy="-2.00276295347232 -0.38940169813616 -0.688905093966273" />
+    <parent link="rotor_link2" />
+    <child link="up_link2" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="10" />
+  </joint>
+</robot>
